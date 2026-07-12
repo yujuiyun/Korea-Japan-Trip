@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>2026日韓之旅小助手</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Mochiy+Pop+One&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
+            background-color: #f9f9f9;
+            color: #1a1a1a;
+        }
+        .font-cute-title {
+            font-family: 'Mochiy Pop One', 'Noto Sans TC', sans-serif;
+        }
+        /* 黑白插畫風核心 UI：粗邊框、硬陰影 */
+        .comic-border {
+            border: 3px solid #1a1a1a;
+        }
+        .comic-shadow {
+            box-shadow: 5px 5px 0px 0px #1a1a1a;
+        }
+        .comic-shadow-sm {
+            box-shadow: 3px 3px 0px 0px #1a1a1a;
+        }
+        .comic-shadow-btn:active {
+            box-shadow: 1px 1px 0px 0px #1a1a1a;
+            transform: translate(2px, 2px);
+        }
+        /* 隱藏捲軸但保留功能 */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="pb-24 select-none">
+
+    <header class="bg-white comic-border-b border-b-4 border-black p-4 sticky top-0 z-40">
+        <div class="flex justify-between items-center max-w-md mx-auto">
+            <div>
+                <h1 class="font-cute-title text-xl flex items-center gap-2">
+                    <i class="fa-solid fa-plane-departure text-2xl"></i> 日韓之旅 ✈️
+                </h1>
+                <p class="text-xs font-bold tracking-wider mt-0.5 text-gray-600">2026/07/13 - 07/22</p>
+            </div>
+            <div class="bg-black text-white px-3 py-1 rounded-full text-xs font-bold comic-border">
+                親友專用版 ✌️
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-md mx-auto p-4 min-h-screen">
+        
+        <section id="page-plan" class="page-view space-y-6">
+            <div class="bg-white comic-border comic-shadow p-4 rounded-2xl">
+                <h3 class="font-cute-title text-md mb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-circle-info"></i> 核心交通與住宿
+                </h3>
+                <div class="text-xs space-y-2 font-bold text-gray-800">
+                    <p class="border-b-2 border-dashed border-black pb-1">✈️ 航班：7/13 LJ734 (01:25-05:00) | 7/18 (16:10-18:05) | 7/22 GK057 (23:35-01:30)</p>
+                    <p>🏨 住宿：7/13-7/18 首爾弘大 Complace D | 7/18-7/20 大阪心齋橋 Apt 11 | 7/20-7/22 大阪難波 replace hotel</p>
+                </div>
+            </div>
+
+            <div class="flex gap-2 overflow-x-auto pb-2 no-scrollbar snap-x">
+                <div id="day-tabs-container" class="flex gap-2"></div>
+            </div>
+
+            <div id="day-timeline-content" class="space-y-4">
+                </div>
+        </section>
+
+        <section id="page-guide" class="page-view hidden space-y-6">
+            <h2 class="font-cute-title text-xl mb-4 text-center">🗺️ 景點深度指南 (古蹟篇)</h2>
+            
+            <div class="bg-white comic-border comic-shadow rounded-2xl overflow-hidden">
+                <div class="p-4 border-b-2 border-black bg-gray-50">
+                    <h3 class="font-cute-title text-lg">🏯 景福宮 (Gyeongbokgung)</h3>
+                    <p class="text-xs font-bold text-gray-600">首爾最大建於1395年的朝鮮王朝正宮</p>
+                </div>
+                <div class="p-4 space-y-3 text-sm">
+                    <blockquote class="border-l-4 border-black pl-2 italic font-bold bg-gray-100 p-2 rounded">
+                        💡 冷知識：穿著完整韓服可以「免費」進入景福宮參觀喔！
+                    </blockquote>
+                    <p class="font-bold">✨ 重點備忘：</p>
+                    <ul class="list-disc pl-5 space-y-1 font-bold text-xs text-gray-700">
+                        <li>守門將換崗儀式：每日 10:00、14:00 (光化門前)</li>
+                        <li>免費中文導覽：11:00、15:00 (於興禮門諮詢處集合，全程約60-90分鐘)</li>
+                    </ul>
+                    <div class="comic-border rounded-xl overflow-hidden h-48 mt-2">
+                        <iframe width="100%" height="100%" frameborder="0" src="https://www.openstreetmap.org/export/embed.html?bbox=126.9740%2C37.5760%2C126.9790%2C37.5800&amp;layer=mapnik&amp;marker=37.5779%2C126.9768"></iframe>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white comic-border comic-shadow rounded-2xl overflow-hidden">
+                <div class="p-4 border-b-2 border-black bg-gray-50">
+                    <h3 class="font-cute-title text-lg">🦊 難波八阪神社</h3>
+                    <p class="text-xs font-bold text-gray-600">大阪最具視覺衝擊的大巨大獅子頭</p>
+                </div>
+                <div class="p-4 space-y-3 text-sm">
+                    <blockquote class="border-l-4 border-black pl-2 italic font-bold bg-gray-100 p-2 rounded">
+                        💡 歷史背景：高達 12 公尺的巨大獅子殿，張開的大口據說能將厄運吸走，並招來好運與勝利（考試、商務必來）。
+                    </blockquote>
+                    <p class="font-bold">✨ 重點備忘：</p>
+                    <ul class="list-disc pl-5 space-y-1 font-bold text-xs text-gray-700">
+                        <li>開放時間：06:30 - 17:00</li>
+                        <li>獅子的眼睛其實是揚聲器，鼻子是照明燈，在祭典時會大放異彩！</li>
+                    </ul>
+                    <div class="comic-border rounded-xl overflow-hidden h-48 mt-2">
+                        <iframe width="100%" height="100%" frameborder="0" src="https://www.openstreetmap.org/export/embed.html?bbox=135.4940%2C34.6600%2C135.4990%2C34.6640&amp;layer=mapnik&amp;marker=34.6614%2C135.4965"></iframe>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white comic-border comic-shadow rounded-2xl overflow-hidden">
+                <div class="p-4 border-b-2 border-black bg-gray-50">
+                    <h3 class="font-cute-title text-lg">🦌 東大寺 (Todai-ji)</h3>
+                    <p class="text-xs font-bold text-gray-600">奈良世界文化遺產，全球最大木造建築</p>
+                </div>
+                <div class="p-4 space-y-3 text-sm">
+                    <blockquote class="border-l-4 border-black pl-2 italic font-bold bg-gray-100 p-2 rounded">
+                        💡 必試體驗：大佛殿內有一根厚重的大柱，底部有一個與大佛鼻孔同等大小的洞。據說能順利爬過去的人，就能獲得平安與智慧！
+                    </blockquote>
+                    <p class="font-bold">✨ 重點備忘：</p>
+                    <ul class="list-disc pl-5 space-y-1 font-bold text-xs text-gray-700">
+                        <li>開放時間：07:30 - 17:30</li>
+                        <li>周邊的鹿群非常機靈，若手中持有鹿仙貝請務必注意安全，沒仙貝時可舉高雙手示意。</li>
+                    </ul>
+                    <div class="comic-border rounded-xl overflow-hidden h-48 mt-2">
+                        <iframe width="100%" height="100%" frameborder="0" src="https://www.openstreetmap.org/export/embed.html?bbox=135.8370%2C34.6860%2C135.8430%2C34.6910&amp;layer=mapnik&amp;marker=34.6890%2C135.8404"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-wallet" class="page-view hidden space-y-6">
+            <div class="bg-white comic-border comic-shadow p-4 rounded-2xl">
+                <h3 class="font-cute-title text-md mb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-calculator"></i> 智能算式匯率轉換
+                </h3>
+                <div class="space-y-3">
+                    <input id="calc-input" type="text" placeholder="輸入算式如: 500+200*3" class="w-full comic-border p-3 rounded-xl font-bold text-lg bg-gray-50 focus:outline-none">
+                    
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="calculateExchange('KRW')" class="bg-white comic-border comic-shadow-sm font-bold py-2 rounded-xl text-sm comic-shadow-btn">🇰🇷 視為韓幣轉台幣</button>
+                        <button onclick="calculateExchange('JPY')" class="bg-white comic-border comic-shadow-sm font-bold py-2 rounded-xl text-sm comic-shadow-btn">🇯🇵 視為日幣轉台幣</button>
+                    </div>
+
+                    <div class="bg-black text-white p-3 rounded-xl font-bold text-sm space-y-1">
+                        <p>輸入總額: <span id="res-origin">0</span></p>
+                        <p class="text-xl text-yellow-300 font-cute-title">換算台幣: TWD $<span id="res-twd">0</span></p>
+                        <p class="text-xxs text-gray-400 font-normal">※ 預設基準匯率：1 TWD = 42 KRW / 4.5 JPY (實時推算)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white comic-border comic-shadow p-4 rounded-2xl">
+                <h3 class="font-cute-title text-md mb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-receipt"></i> 新增旅遊消費
+                </h3>
+                <div class="space-y-3 font-bold text-sm">
+                    <div>
+                        <label class="block mb-1">品項名稱</label>
+                        <input id="ledger-title" type="text" placeholder="例如：烤肉、藥妝" class="w-full comic-border p-2 rounded-xl">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block mb-1">韓幣 (KRW)</label>
+                            <input id="ledger-krw" type="number" value="0" class="w-full comic-border p-2 rounded-xl">
+                        </div>
+                        <div>
+                            <label class="block mb-1">日幣 (JPY)</label>
+                            <input id="ledger-jpy" type="number" value="0" class="w-full comic-border p-2 rounded-xl">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block mb-1">拍照/上傳單據 (Canvas自動壓縮)</label>
+                        <input id="ledger-file" type="file" accept="image/*" class="w-full text-xs">
+                    </div>
+                    <button onclick="saveLedgerItem()" class="w-full bg-black text-white py-3 rounded-xl font-cute-title comic-shadow-sm comic-shadow-btn text-center block">
+                        儲存消費紀錄 ＋
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white comic-border comic-shadow p-4 rounded-2xl">
+                <div class="flex justify-between items-center mb-3">
+                    <h3 class="font-cute-title text-md flex items-center gap-2">
+                        <i class="fa-solid fa-list-check"></i> 消費明細
+                    </h3>
+                    <button onclick="clearLedger()" class="text-xs font-bold text-red-500 border border-red-500 px-2 py-0.5 rounded">清空</button>
+                </div>
+                <div id="ledger-list" class="space-y-3 max-h-96 overflow-y-auto pr-1">
+                    </div>
+            </div>
+        </section>
+
+        <section id="page-lists" class="page-view hidden space-y-6">
+            <div class="bg-white comic-border comic-shadow p-4 rounded-2xl">
+                <h2 class="font-cute-title text-lg mb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-pen-to-square"></i> 親友共享備忘錄
+                </h2>
+                <p class="text-xs font-bold text-gray-500 mb-3">※ 此處可自由紀錄臨時行程、買清單、或墊付備忘。若輸入網址將自動轉為可點擊連結。</p>
+                
+                <textarea id="memo-textarea" rows="8" placeholder="在此處輸入任意文字、記事或 URL 連結..." class="w-full comic-border p-3 rounded-xl font-bold text-sm bg-gray-50 focus:outline-none focus:ring-2 focus:ring-black mb-3"></textarea>
+                
+                <button onclick="saveMemo()" class="w-full bg-black text-white py-3 rounded-xl font-cute-title comic-shadow-sm comic-shadow-btn">
+                    儲存備忘錄 💾
+                </button>
+
+                <div id="memo-links-area" class="mt-4 space-y-2 hidden">
+                    <p class="text-xs font-bold text-gray-600">偵測到的快速連結：</p>
+                    <div id="memo-links-list" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-info" class="page-view hidden space-y-6">
+            <div class="bg-white comic-border comic-shadow p-4 rounded-2xl">
+                <h3 class="font-cute-title text-md mb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-cloud-sun"></i> 即時天氣預報查詢
+                </h3>
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                    <a href="https://www.weather.go.kr/" target="_blank" class="comic-border p-3 rounded-xl text-center font-bold text-xs bg-gray-50 block comic-shadow-sm comic-shadow-btn">
+                        🇰🇷 韓國氣象廳官網
+                    </a>
+                    <a href="https://www.jma.go.jp/jma/index.html" target="_blank" class="comic-border p-3 rounded-xl text-center font-bold text-xs bg-gray-50 block comic-shadow-sm comic-shadow-btn">
+                        🇯🇵 日本氣象廳官網
+                    </a>
+                </div>
+            </div>
+
+            <div class="bg-white comic-border comic-shadow p-4 rounded-2xl">
+                <h3 class="font-cute-title text-md mb-2 text-red-600 flex items-center gap-2">
+                    <i class="fa-solid fa-phone-volume"></i> 🚨 緊急求助聯絡管道
+                </h3>
+                <div class="space-y-2 text-xs font-bold text-gray-800">
+                    <p class="bg-gray-100 p-2 rounded">🇰🇷 韓國：報警 112 / 救護車 119 / 旅遊諮詢申訴 1330</p>
+                    <p class="bg-gray-100 p-2 rounded">🇯🇵 日本：報警 110 / 救護車 119 / 救助熱線 #9110</p>
+                    <p class="bg-yellow-50 border border-yellow-400 p-2 rounded">📞 駐外辦事處(急難救助)：<br>首爾：+82-2-399-2765<br>大阪：+81-6-6443-8481</p>
+                </div>
+            </div>
+
+            <div class="bg-white comic-border comic-shadow p-4 rounded-2xl">
+                <h3 class="font-cute-title text-md mb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-triangle-exclamation"></i> 出入境違禁品與注意
+                </h3>
+                <ul class="list-disc pl-5 space-y-1 text-xs font-bold text-gray-700">
+                    <li>❌ 肉製品全面管制（包含豬肉乾、泡麵含肉料理包等）。</li>
+                    <li>❌ 鮮果實、蔬菜、植物等未經檢疫絕對不可攜帶。</li>
+                    <li>🔋 行動電源、鋰電池必須隨身手提上飛機，禁止託運。</li>
+                    <li>🇰🇷 韓國環境保護政策：許多飯店不提供一次性牙刷盥洗用品，建議自行攜帶。</li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t-4 border-black z-40 py-2 shadow-2xl">
+        <div class="max-w-md mx-auto grid grid-cols-5 text-center">
+            <button onclick="switchTab('plan')" id="nav-plan" class="nav-btn text-black flex flex-col items-center">
+                <i class="fa-solid fa-calendar-days text-lg"></i>
+                <span class="text-[10px] font-bold mt-0.5">PLAN</span>
+            </button>
+            <button onclick="switchTab('guide')" id="nav-guide" class="nav-btn text-gray-400 flex flex-col items-center">
+                <i class="fa-solid fa-map-location-dot text-lg"></i>
+                <span class="text-[10px] font-bold mt-0.5">GUIDE</span>
+            </button>
+            <button onclick="switchTab('wallet')" id="nav-wallet" class="nav-btn text-gray-400 flex flex-col items-center">
+                <i class="fa-solid fa-wallet text-lg"></i>
+                <span class="text-[10px] font-bold mt-0.5">WALLET</span>
+            </button>
+            <button onclick="switchTab('lists')" id="nav-lists" class="nav-btn text-gray-400 flex flex-col items-center">
+                <i class="fa-solid fa-clipboard-list text-lg"></i>
+                <span class="text-[10px] font-bold mt-0.5">LISTS</span>
+            </button>
+            <button onclick="switchTab('info')" id="nav-info" class="nav-btn text-gray-400 flex flex-col items-center">
+                <i class="fa-solid fa-circle-info text-lg"></i>
+                <span class="text-[10px] font-bold mt-0.5">INFO</span>
+            </button>
+        </div>
+    </nav>
+
+    <script>
+        // Data Store
+        const tripData = {
+            1: {
+                title: "Day 1 (7/13 一)", loc: "廣藏市場&弘大",
+                events: [
+                    { time: "01:25-05:00", type: "flight", name: "✈️ 搭乘大韓/真航空 LJ734 抵達仁川機場", note: "辦理SES自動通關：往中間有造型燈飾區域2樓 -> 看見 immigration service 走入 9F。" },
+                    { time: "05:00-06:00", type: "car", name: "🚗 搭車前往市區 (車程約 1 小時)" },
+                    { time: "06:00", type: "hotel", name: "🧳 寄放行李 @ Complace D - Three-Bedroom Apartment", note: "地址：16-6 Yanghwa-ro 23-gil" },
+                    { time: "07:00-22:00", type: "cafe", name: "☕️ 線條小狗聯名 Mammoth Coffee Express", note: "走路6分鐘抵達，喝咖啡稍作休息。" },
+                    { time: "09:00-22:30", type: "food", name: "🍽️ 廣藏市場美食巡禮", note: "搭車30分鐘。必吃：綠豆煎餅、生牛肉、炸辣椒餅、刀削麵、糖餅。" },
+                    { time: "下午", type: "hotel", name: "🛏️ 返回飯店辦理入住 / 稍事休息" },
+                    { time: "12:00-24:00", type: "shop", name: "🛍️ 弘大商圈逛街與晚餐", note: "走路10分鐘。晚餐推薦：喉嚨水芹菜烤肉。點心：Super Fruit 草莓牛奶(10:00-21:00)。" }
+                ]
+            },
+            2: {
+                title: "Day 2 (7/14 二)", loc: "明洞&首爾塔",
+                events: [
+                    { time: "08:30", type: "car", name: "🚗 搭車出發 (車程約 40 分鐘)" },
+                    { time: "07:00-22:00", type: "food", name: "🍽️ 早餐：희죽희죽 豐盛粥品", note: "小撇步：粥品分量大，兩人點一碗即可。" },
+                    { time: "09:00-21:50", type: "money", name: "💰 補充現金：大使館換錢所", note: "明洞必備最佳匯率換錢點。" },
+                    { time: "10:00-22:00", type: "shop", name: "🛍️ 明洞潮流商圈深度逛街", note: "包含：Hello Kitty Apple Cafe、新世界免稅店明洞店(11F三麗鷗，營業至20:00)、樂天百貨本店(至20:00)。" },
+                    { time: "傍晚", type: "car", name: "🚗 搭車10分鐘前往搭乘公車或纜車上山" },
+                    { time: "10:00-22:30", type: "view", name: "🌃 首爾塔看夜景與愛情鎖", note: "浪漫地標俯瞰首爾全景夜色。" }
+                ]
+            },
+            3: {
+                title: "Day 3 (7/15 三)", loc: "聖水洞文青行",
+                events: [
+                    { time: "09:00", type: "car", name: "🚗 搭車前往聖水洞 (車程約 40 分鐘)" },
+                    { time: "09:00-21:00", type: "food", name: "🍞 質感早餐：Standard Bread 法式吐司" },
+                    { time: "09:00-21:30", type: "food", name: "🧸 伴手禮：Dalim Bread 烘焙坊" },
+                    { time: "11:00-20:00", type: "shop", name: "🏎️ 賓士特展 Studio Store", note: "The Barn Berlin Seongsu Mercedes-Benz" },
+                    { time: "11:00-22:00", type: "shop", name: "🛍️ Adidas Originals Flagship 旗艦店" },
+                    { time: "11:00-20:00", type: "shop", name: "🛍️ 迪奧首爾聖水店 (Dior Boutique)" },
+                    { time: "12:00-20:00", type: "shop", name: "🛍️ 에고쇼룸 (ego showroom)", note: "朝聖最愛的三麗鷗、蒙奇奇精品玩偶！" },
+                    { time: "11:30-20:00", type: "shop", name: "🛍️ Matin Kim 聖水旗艦店" },
+                    { time: "10:00-21:30", type: "food", name: "🍽️ 晚餐：Jojo Kalguksu 蛤蜊刀削麵", note: "超鮮美飽足人氣排隊名店。" }
+                ]
+            },
+            4: {
+                title: "Day 4 (7/16 四)", loc: "醫美&樂天世界",
+                events: [
+                    { time: "08:30", type: "food", name: "🍽️ 早餐：豚壽百 弘大直營店 豬肉湯飯", note: "走路7分鐘，補充滿滿體力。" },
+                    { time: "09:30", type: "subway", name: "🚇 搭乘地鐵前往江南/蠶室", note: "江南站需45分鐘，蠶室站需50分鐘。" },
+                    { time: "10:30", type: "star", name: "🧏🏻‍♀️ 醫美預約行程 (媽媽 & 芸)", note: "✨ 核心注意：預約 10:30 @ DORÉ CLINIC 朵蕾皮膚科診所。" },
+                    { time: "11:00-20:00", type: "shop", name: "👔 潮流男裝血拼 (爸爸 & 洹)", note: "前往 Stüssy 斯圖西首爾潮流店。" },
+                    { time: "10:00-21:00", type: "play", name: "🎡 樂天世界樂園大冒險", note: "網路購票較便宜，下載官方APP。14:00/20:00主題人物遊行；20:40魔法城堡燈光秀。" },
+                    { time: "10:30-22:00", type: "shop", name: "🛍️ 樂天世界購物中心 (1F商場)", note: "地鐵蠶室站20分鐘。" },
+                    { time: "10:30-22:00", type: "view", name: "🌃 Seoul Sky 樂天世界塔登頂", note: "韓國最高樓！票價約NT$680(網路買更划算)。" },
+                    { time: "晚間", type: "view", name: "🌃 盤浦大橋月光彩虹噴泉", note: "車程30分鐘。噴泉時間：20:00、20:30、21:00。" },
+                    { time: "22:00 後", type: "food", name: "🍽️ 宵夜：연어롭다 鮭魚義大利麵", note: "車程50分回弘大。營業至24:00(註：日照常營業但午後15:00-17:30休息)。" }
+                ]
+            },
+            5: {
+                title: "Day 5 (7/17 五)", loc: "古蹟巡禮&東大門",
+                events: [
+                    { time: "09:00-18:30", type: "culture", name: "🏛️ 景福宮深度探索 (穿韓服免費)", note: "交接儀式 10:00/14:00。中文導覽 11:00/15:00 於興禮門服務中心集合。" },
+                    { time: "09:00-18:30", type: "culture", name: "🏛️ 光化門廣場", note: "交接儀式時間：11:00、13:00。" },
+                    { time: "11:00-20:00", type: "cafe", name: "🥤 品嚐台味：得正手搖飲" },
+                    { time: "07:00-18:00", type: "food", name: "🥯 倫敦貝果博物館 (安國店)", note: "超級名店！建議提早使用 CATCHTABLE 線上預約。" },
+                    { time: "07:30-20:00", type: "food", name: "🥐 網美烘焙：Artist Bakery 可頌", note: "亦可提前使用 CATCHTABLE 線上預約。" },
+                    { time: "10:00-17:00", type: "culture", name: "🏛️ 北村韓屋村 散策" },
+                    { time: "10:00-18:00", type: "culture", name: "🚶 仁寺洞傳統文化街 逛街" },
+                    { time: "10:30-01:00", type: "food", name: "🍽️ 陳玉華奶奶元祖一隻雞", note: "經典不容錯過的大廚級美味燉雞。" },
+                    { time: "晚間不打烊", type: "shop", name: "🛍️ 東大門不夜城激戰購物", note: "Hyundai City Outlet(至21:00)、DOOTA Mall(至24:00)、aPM place 批發服飾(20:00-05:00)。" }
+                ]
+            },
+            6: {
+                title: "Day 6 (7/18 六)", loc: "望遠市場 ⭢ 飛大阪",
+                events: [
+                    { time: "09:30", type: "hotel", name: "🧳 退房並寄存行李 @ 望遠站 2 號出口電梯置物櫃" },
+                    { time: "10:00-21:00", type: "food", name: "🍽️ 望遠市場在地傳統小吃吃透透" },
+                    { time: "12:00", type: "car", name: "🚗 準時出發前往仁川機場 T2 (車程1小時)" },
+                    { time: "16:10-18:05", type: "flight", name: "✈️ 搭乘濟州航空 LJ239 飛往大阪關西機場", note: "機場出境流：1.橘標人臉辨識 -> 2.手提安檢 -> 3.海關 -> 4.SeS自動通關。" },
+                    { time: "18:05 後", type: "flight", name: "🛬 抵達關西國際機場與快速通關步驟", note: "1.自助機(KIOSK)掃碼護照/指紋/拍照 -> 3.專用通道審查 -> 4.行李提取後經無人電子閘口出關。" },
+                    { time: "晚間", type: "subway", name: "🚇 搭乘南海電鐵特急 Rapi:t (α 快速班次 34分)", note: "每30分鐘一班車，直達南海難波站。" },
+                    { time: "19:30", type: "hotel", name: "🛏️ 入住 Apartment Hotel 11 心齋橋 4", note: "地址：1 Chome-5-17 Shimanouchi。放好行李。" },
+                    { time: "16:30-21:50", type: "food", name: "🍲 豪華晚餐：精肉壽喜燒處 北村", note: "盡情享用頂級道地關西風壽喜燒。" }
+                ]
+            },
+            7: {
+                title: "Day 7 (7/19 日)", loc: "黑門市場&難波神社&道頓堀",
+                events: [
+                    { time: "09:00", type: "subway", name: "🚇 長堀橋站 ⭢ 日本橋(大阪)", note: "黃6進站（堺筋線），於黃10出站，步行5分鐘。" },
+                    { time: "09:00-18:00", type: "food", name: "🍽️ 黑門市場海鮮大餐" },
+                    { time: "08:00-21:00", type: "cafe", name: "🍰 Bibi’s Cafe Bar 水蜜桃千層蛋糕", note: "車程6分鐘，夢幻甜點首選。" },
+                    { time: "06:30-17:00", type: "culture", name: "⛩️ 難波八阪神社 參拜大獅子殿" },
+                    { time: "10:00-20:00", type: "shop", name: "🛍️ 難波/心齋橋百貨瘋狂血拼", note: "難波丸井(5F GANADI造型餅乾)、心齋橋PARCO(3F HARBS水果千層、6F Snoopy Town)、大丸心齋橋(寶可夢中心)。" },
+                    { time: "11:00-15:00", type: "food", name: "🍽️ 甜點：MooKEN 卡士達小泡芙" },
+                    { time: "11:00-21:00", type: "shop", name: "👟 心齋橋潮流波鞋大評比", note: "ABC-MART GRAND STAGE(折扣多)、HOMEGAME PLUS、CARRYME、Sports Lab by Atmos(各店依款式定價有別)。" },
+                    { time: "11:30-05:00", type: "food", name: "🥩 下午茶/宵夜：Shinsaibashi Sand 和牛三明治" },
+                    { time: "14:00-19:30", type: "play", name: "🎡 道頓堀大觀覽車 (驚安殿堂摩天輪)" },
+                    { time: "11:00-22:00", type: "food", name: "🍓 甜點：Strawberry Mania 草莓專賣店" },
+                    { time: "17:00-21:30", type: "play", name: "🛥️ 道頓堀觀光遊艇船體驗", note: "1.至唐吉訶德1F右下角售票處。2.指定詢問人氣導覽員「Makoto」班表乘船。" },
+                    { time: "17:00-21:00", type: "food", name: "🥩 晚餐：新宿燒肉 牛舌的檸檬 大阪本店" }
+                ]
+            },
+            8: {
+                title: "Day 8 (7/20 一)", loc: "奈良小鹿&高島屋",
+                events: [
+                    { time: "08:20", type: "hotel", name: "🧳 辦理退房，更換至下一間難波飯店", note: "從舊旅宿退房，步行7分鐘/搭車3分鐘至 hotel replace namba osaka 寄放行李。" },
+                    { time: "09:10-09:44", type: "subway", name: "🚇 近鐵 難波駅 ⭢ 近鐵奈良站", note: "步行至近鐵難波站，搭乘近鐵特急/快速急行(車程36分鐘，票價680日圓)。" },
+                    { time: "10:00-18:00", type: "food", name: "🍽️ 奈良美食三件套", note: "中谷堂現搗麻糬(早去有表演)、大佛布丁近鐵奈良店、麵鬪庵豆皮烏龍麵(11:00-15:00)。" },
+                    { time: "11:30", type: "car", name: "🚌 近鐵站對面搭乘巴士前往春日大社", note: "於 Kintetsunaraeki 巴士站搭乘 77/97 路，可刷西瓜卡(Suica)付費。" },
+                    { time: "07:00-17:00", type: "culture", name: "⛩️ 春日大社 森林參道古社" },
+                    { time: "隨時", type: "play", name: "🦌 奈良公園 餵萌鹿", note: "✨ 安全注意：仙貝200日圓。若鹿太兇，把仙貝放頭上，或兩手舉高示意沒有，才不會被咬或頂撞！" },
+                    { time: "07:30-17:30", type: "culture", name: "⛩️ 東大寺 鑽大佛鼻孔柱" },
+                    { time: "09:00-17:00", type: "culture", name: "⛩️ 興福寺 五重塔" },
+                    { time: "下午", type: "subway", name: "🚇 近鐵奈良站 ⭢ 返回難波", note: "回程參考班次：14:06, 15:06, 16:03, 17:04, 18:06。" },
+                    { time: "10:00-22:00", type: "shop", name: "🛍️ 難波高島屋大肆採購", note: "商場血拼，並採購「牛奶饅頭月化粧」(11:00-20:00)及「Rikuro's 老爺爺起司蛋糕」(9:00-20:00)。" },
+                    { time: "11:30-20:00", type: "shop", name: "🛍️ Sanrio Gift Gate 三麗鷗專賣店" },
+                    { time: "10:00-23:00", type: "food", name: "🏮 晚餐/居酒屋：道頓堀酒場くれおーる", note: "體驗熱鬧的大阪夜生活串炸居酒屋。" }
+                ]
+            },
+            9: {
+                title: "Day 9 (7/21 二)", loc: "梅田商圈巨型迷宮",
+                events: [
+                    { time: "09:30", type: "subway", name: "🚇 心齋橋站 ⭢ 梅田站", note: "步行15分鐘至心齋橋站，由黃5進站搭乘御堂筋線直達梅田。" },
+                    { time: "11:00-23:00", type: "shop", name: "🛍️ 新地標：KITTE 大阪", note: "網羅日本各地頂級伴手禮與極致餐廳。" },
+                    { time: "10:00-20:00", type: "shop", name: "🛍️ 大丸百貨梅田店", note: "從KITTE 2樓走天橋上手扶梯直走。內有超大三麗鷗與寶可夢中心。" },
+                    { time: "10:30-23:00", type: "shop", name: "🛍️ LUCUA 1100 (2F @cosme美妝) & LUCUA 服飾城" },
+                    { time: "11:30", type: "food", name: "🍽️ 中午美食：Unagi Kushiyaki Izumo 鰻魚飯", note: "位於 LUCUA B2F 的排隊巨無霸鰻魚玉子燒飯。" },
+                    { time: "09:30-22:00", type: "shop", name: "🛍️ 友都八喜 (Yodobashi) 梅田旗艦店", note: "朝聖全日本最頂級的電器、動漫玩具與扭蛋牆。" },
+                    { time: "10:00-21:00", type: "shop", name: "🛍️ LINKS UMEDA 超大 Uniqlo 基地" },
+                    { time: "11:00-21:00", type: "shop", name: "🛍️ GRAND FRONT OSAKA 旗艦運動用品城" },
+                    { time: "10:00-20:00", type: "food", name: "🧁 甜點：grenier 梅田店 烤布蕾千層酥", note: "往紅色摩天輪方向前進的必吃打卡甜點。" },
+                    { time: "11:00-21:00", type: "shop", name: "🛍️ HEP FIVE (大紅摩天輪商場)", note: "內含驚人規模的 Disney Store 及超密集扭蛋機。" },
+                    { time: "10:00-20:00", type: "shop", name: "🛍️ 阪急百貨梅田總店", note: "B1 的精緻洋菓子伴手禮區絕對必買！" },
+                    { time: "黃昏時刻", type: "view", name: "🌃 梅田空中庭園展望台", note: "車程8分鐘/步行15分鐘。觀賞絕美魔幻時刻與無死角夜景。" }
+                ]
+            },
+            10: {
+                title: "Day 10 (7/22 三)", loc: "通天閣&臨空城 ⭢ 甜蜜回家",
+                events: [
+                    { time: "08:30", type: "hotel", name: "🧳 寄放隨身大行李 @ Daikoku Locker (06:00-22:00)" },
+                    { time: "09:00-21:45", type: "view", name: "🗼 通天閣新世界老街", note: "建議先前往預約通天閣溜滑梯或展望台。老街必買：KANKANDO 超長雞蛋糕(11:00-17:00)。" },
+                    { time: "12:30", type: "subway", name: "🚇 新今宮站 ⭢ 羽倉崎站", note: "搭乘南海特急或南海本線(車程約1小時，票價650日圓)。" },
+                    { time: "13:45", type: "car", name: "🚗 羽倉崎 ⭢ 臨空城 Outlet (搭車5分鐘)" },
+                    { time: "14:00-20:00", type: "shop", name: "🛍️ 臨空城 Rinku Premium Outlets 最終大掃貨", note: "回台前的瘋狂品牌撿便宜特區。" },
+                    { time: "20:30", type: "car", name: "🚗 搭車8分鐘直達關西國際機場 T1" },
+                    { time: "23:35-01:30", type: "flight", name: "✈️ 搭乘樂桃航空 GK057 返回台灣", note: "✨ 集合提示：請務必提前2.5小時抵達機場櫃台辦理登機。滿載回憶歸國！" }
+                ]
+            }
+        };
+
+        let currentDay = 1;
+
+        // 初始化
+        window.addEventListener('DOMContentLoaded', () => {
+            renderDayTabs();
+            renderTimeline(1);
+            loadLedger();
+            loadMemo();
+        });
+
+        // 分頁切換
+        function switchTab(pageId) {
+            document.querySelectorAll('.page-view').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`page-${pageId}`).classList.remove('hidden');
+            
+            document.querySelectorAll('.nav-btn').forEach(b => {
+                b.classList.remove('text-black');
+                b.classList.add('text-gray-400');
+            });
+            document.getElementById(`nav-${pageId}`).classList.add('text-black');
+            document.getElementById(`nav-${pageId}`).classList.remove('text-gray-400');
+            window.scrollTo(0, 0);
+        }
+
+        // 渲染天數按鈕
+        function renderDayTabs() {
+            const container = document.getElementById('day-tabs-container');
+            container.innerHTML = '';
+            for (let d = 1; d <= 10; d++) {
+                const activeClass = d === currentDay ? 'bg-black text-white' : 'bg-white text-black';
+                container.innerHTML += `
+                    <button onclick="changeDay(${d})" class="snap-center font-cute-title px-4 py-2 ${activeClass} comic-border comic-shadow-sm text-xs rounded-full whitespace-nowrap comic-shadow-btn">
+                        D${d} (${7/12+d<=31 ? '7/' + parseInt(12+d) : '7/' + parseInt(d-19)})
+                    </button>
+                `;
+            }
+        }
+
+        function changeDay(dayNum) {
+            currentDay = dayNum;
+            renderDayTabs();
+            renderTimeline(dayNum);
+        }
+
+        // 智慧網址轉換
+        function linkify(text) {
+            const urlRegex = /(https?:\/\/[^\s]+)/g;
+            return text.replace(urlRegex, function(url) {
+                return `<br><a href="${url}" target="_blank" class="inline-block mt-1 bg-black text-white text-xxs font-bold px-2 py-1 rounded border border-black"><i class="fa-solid fa-arrow-up-right-from-square"></i> 開啟連結</a>`;
+            });
+        }
+
+        // 渲染時間軸行程
+        function renderTimeline(day) {
+            const container = document.getElementById('day-timeline-content');
+            const data = tripData[day];
+            
+            let html = `
+                <div class="bg-black text-white p-3 comic-border rounded-xl flex justify-between items-center">
+                    <span class="font-cute-title text-sm">${data.title}</span>
+                    <span class="font-bold text-xs bg-white text-black px-2 py-0.5 rounded-full">${data.loc}</span>
+                </div>
+            `;
+
+            data.events.forEach((ev, idx) => {
+                const memoKey = `memo_note_d${day}_i${idx}`;
+                const savedMemoValue = localStorage.getItem(memoKey) || '';
+
+                html += `
+                    <div class="bg-white comic-border comic-shadow p-4 rounded-2xl relative">
+                        ${ev.name.includes('✨') ? '<span class="absolute -top-2 -right-2 bg-red-500 text-white font-bold text-[9px] px-2 py-0.5 rounded-md comic-border z-10 animate-bounce">重要時間</span>' : ''}
+                        
+                        <div class="flex justify-between items-start gap-2 mb-1">
+                            <span class="bg-gray-100 comic-border px-2 py-0.5 rounded-md text-[10px] font-black tracking-tighter">${ev.time}</span>
+                            <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ev.name)}" target="_blank" class="text-xs font-bold text-gray-500 hover:text-black flex items-center gap-1">
+                                <i class="fa-solid fa-map-pin text-red-500"></i> 地圖
+                            </a>
+                        </div>
+                        <h4 class="font-bold text-sm text-black">${ev.name}</h4>
+                        ${ev.note ? `<p class="text-xs text-gray-600 mt-1 font-medium bg-gray-50 p-1.5 rounded border border-dashed border-gray-300">${ev.note}</p>` : ''}
+                        
+                        <div class="mt-3 pt-2 border-t border-gray-200">
+                            <div class="flex gap-2 items-center">
+                                <input type="text" id="${memoKey}" value="${savedMemoValue}" placeholder="✍️ 點擊新增此行程私房備忘錄或網址..." class="w-full text-xs p-1.5 comic-border rounded-lg focus:outline-none">
+                                <button onclick="saveEventMemo('${memoKey}')" class="bg-black text-white text-xs px-2 py-1.5 rounded-lg font-bold comic-shadow-sm comic-shadow-btn"><i class="fa-solid fa-floppy-disk"></i></button>
+                            </div>
+                            <div class="text-xs mt-1 text-blue-600 font-bold">${linkify(savedMemoValue)}</div>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        function saveEventMemo(key) {
+            const val = document.getElementById(key).value;
+            localStorage.setItem(key, val);
+            alert('行程備忘錄儲存成功！🌟');
+            renderTimeline(currentDay);
+        }
+
+        // ================= WALLET CORE ENGINE =================
+        function calculateExchange(currency) {
+            const formula = document.getElementById('calc-input').value;
+            try {
+                // 簡易安全性評估下的 eval 計算
+                const sanitize = formula.replace(/[^0-9+\-*/().\s]/g, '');
+                const total = Function(`"use strict"; return (${sanitize})`)();
+                if (isNaN(total) || !isFinite(total)) throw new Error();
+
+                document.getElementById('res-origin').innerText = `${total.toFixed(1)} ${currency}`;
+                
+                // 匯率基準 (2026年概算參考)
+                let twdRes = 0;
+                if (currency === 'KRW') {
+                    twdRes = total / 42.0; 
+                } else {
+                    twdRes = total / 4.5;
+                }
+                document.getElementById('res-twd').innerText = twdRes.toFixed(0);
+            } catch (e) {
+                alert('算式輸入錯誤，請檢查符號！(例如: 1500+300*2)');
+            }
+        }
+
+        // 壓縮圖片並儲存
+        function saveLedgerItem() {
+            const title = document.getElementById('ledger-title').value.trim();
+            const krw = parseFloat(document.getElementById('ledger-krw').value) || 0;
+            const jpy = parseFloat(document.getElementById('ledger-jpy').value) || 0;
+            const fileInput = document.getElementById('ledger-file');
+
+            if (!title) { alert('請填寫品項名稱！'); return; }
+
+            const twdCalc = (krw / 42.0) + (jpy / 4.5);
+            const newItem = { title, krw, jpy, twd: Math.round(twdCalc), img: '', id: Date.now() };
+
+            if (fileInput.files && fileInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = new Image();
+                    img.onload = function() {
+                        // 使用 Canvas 高度壓縮為 80x80 Base64 縮圖避免 LocalStorage 超限
+                        const canvas = document.createElement('canvas');
+                        canvas.width = 80; canvas.height = 80;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, 80, 80);
+                        newItem.img = canvas.toDataURL('image/jpeg', 0.6);
+                        pushToLedger(newItem);
+                    }
+                    img.src = e.target.result;
+                }
+                reader.readAsDataURL(fileInput.files[0]);
+            } else {
+                pushToLedger(newItem);
+            }
+        }
+
+        function pushToLedger(item) {
+            let list = JSON.parse(localStorage.getItem('trip_ledger')) || [];
+            list.unshift(item);
+            localStorage.setItem('trip_ledger', JSON.stringify(list));
+            
+            // 重設表單
+            document.getElementById('ledger-title').value = '';
+            document.getElementById('ledger-krw').value = '0';
+            document.getElementById('ledger-jpy').value = '0';
+            document.getElementById('ledger-file').value = '';
+            
+            loadLedger();
+        }
+
+        function loadLedger() {
+            const listContainer = document.getElementById('ledger-list');
+            const list = JSON.parse(localStorage.getItem('trip_ledger')) || [];
+            if(list.length === 0) {
+                listContainer.innerHTML = `<p class="text-xs text-gray-400 text-center py-4 font-bold">目前尚無任何消費紀錄 💰</p>`;
+                return;
+            }
+            let html = '';
+            list.forEach(item => {
+                html += `
+                    <div class="flex items-center gap-3 bg-gray-50 p-2 comic-border rounded-xl text-xs font-bold">
+                        ${item.img ? `<img src="${item.img}" class="w-12 h-12 rounded-lg object-cover comic-border flex-shrink-0">` : `<div class="w-12 h-12 bg-white rounded-lg comic-border flex items-center justify-center text-lg flex-shrink-0">💴</div>`}
+                        <div class="flex-grow">
+                            <p class="text-sm font-black text-black">${item.title}</p>
+                            <p class="text-gray-500 text-[11px]">🇰🇷 ${item.krw} ₩ | 🇯🇵 ${item.jpy} ¥</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-sm text-black font-cute-title">NT$${item.twd}</span>
+                        </div>
+                    </div>
+                `;
+            });
+            listContainer.innerHTML = html;
+        }
+
+        function clearLedger() {
+            if(confirm('確定要清空所有記帳紀錄嗎？')) {
+                localStorage.removeItem('trip_ledger');
+                loadLedger();
+            }
+        }
+
+        // ================= MEMO LIST ENGINE =================
+        function saveMemo() {
+            const val = document.getElementById('memo-textarea').value;
+            localStorage.setItem('trip_global_memo', val);
+            alert('大備忘錄已儲存成功！📌');
+            loadMemo();
+        }
+
+        function loadMemo() {
+            const val = localStorage.getItem('trip_global_memo') || '';
+            document.getElementById('memo-textarea').value = val;
+            
+            // 抽取解析所有 URL
+            const urlRegex = /(https?:\/\/[^\s]+)/g;
+            const matches = val.match(urlRegex);
+            const linkArea = document.getElementById('memo-links-area');
+            const linkList = document.getElementById('memo-links-list');
+            
+            if (matches && matches.length > 0) {
+                linkArea.classList.remove('hidden');
+                linkList.innerHTML = '';
+                // 去重
+                [...new Set(matches)].forEach((url, i) => {
+                    linkList.innerHTML += `
+                        <a href="${url}" target="_blank" class="bg-black text-white text-xs px-3 py-1.5 font-bold rounded-xl comic-border comic-shadow-sm comic-shadow-btn inline-block truncate max-w-[180px]">
+                            <i class="fa-solid fa-link"></i> 連結部署 #${i+1}
+                        </a>
+                    `;
+                });
+            } else {
+                linkArea.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
